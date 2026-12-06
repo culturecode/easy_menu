@@ -24,6 +24,8 @@ $menu-vertical-padding: 0.2em;
 $menu-item-vertical-padding: 0.4em;
 $menu-item-horizontal-padding: 2em;
 $menu-item-disabled-text-colour: #8C8C8C;
+// The highlighted item in a menu, and in every other dropdown list that builds on these styles.
+$menu-highlight-colour: #0B5ED7 !default;
 // Make the button border appear even when in a group by popping the button up above its siblings
 $menu-bar-item-zindex: 1;
 $menu-bar-item-hover-zindex: 2;
@@ -240,12 +242,12 @@ $menu-bar-item-pressed-zindex: 3;
     }
   }
   &:hover {
-    background: #3675ca;
+    background: $menu-highlight-colour;
     color: white;
     // Make the highlight cover the borders
     // Keep the text from shifting due to the margin change
     margin: 0 -1px;
-    border: solid #3675ca;
+    border: solid $menu-highlight-colour;
     border-width: 0 1px;
 
     > * {
