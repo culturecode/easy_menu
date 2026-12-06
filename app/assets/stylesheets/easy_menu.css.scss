@@ -59,6 +59,15 @@
           }
         }
       }
+
+      // An open menu's trigger joins the menu along its bottom edge, so it keeps no bottom corners
+      // even at the end of a group.
+      &.with_menu.no_js:hover, &.with_menu.open {
+        .menu_bar_item {
+          border-bottom-left-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
     }
   }
 
