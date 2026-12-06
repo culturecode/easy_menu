@@ -16,6 +16,8 @@ $menu-bar-item-dark-colour: #F7F7F7;
 $menu-bar-item-text-color: #333;
 $menu-bar-item-disabled-background: #F4F4F4 !default;
 $menu-bar-item-disabled-text-color: #8C8C8C; // 3:1 on the disabled fill
+// The edge of a text field: 3:1 against white, so it can be seen.
+$text-field-border-colour: #949494 !default;
 $menu-bar-item-spacing: 10px;
 $menu-bar-height: 2*$menu-bar-item-border-width + $menu-bar-item-height;
 $menu-bar-font: bold 12px Arial, sans-serif;
@@ -24,7 +26,6 @@ $menu-border-width: 1px;
 $menu-vertical-padding: 0.2em;
 $menu-item-vertical-padding: 0.4em;
 $menu-item-horizontal-padding: 2em;
-$menu-item-disabled-text-colour: #8C8C8C;
 // The highlighted item in a menu, and in every other dropdown list that builds on these styles.
 $menu-highlight-colour: #0B5ED7 !default;
 // The shadow of a menu, and of anything else that drops down or floats over the page.
@@ -206,10 +207,8 @@ $menu-bar-item-pressed-zindex: 3;
 
 @mixin text-field{
   border-radius: $menu-bar-item-border-radius;
-  border: 1px solid #949494; // 3:1 against white, so the field's edge can be seen
+  border: 1px solid $text-field-border-colour;
   height: $menu-bar-height;
-  -moz-box-sizing: border-box;
-  -webkit-box-sizing: border-box;
   box-sizing: border-box;
   margin: 0;
   padding-left: $menu-bar-item-horizontal-padding; // Define individually so we don't override top padding. IE8 issue
@@ -261,7 +260,7 @@ $menu-bar-item-pressed-zindex: 3;
 @mixin menu_item_disabled{
   &.disabled, &.disabled > *{
     cursor: default;
-    color: $menu-item-disabled-text-colour;
+    color: $menu-bar-item-disabled-text-color;
   }
 }
 
