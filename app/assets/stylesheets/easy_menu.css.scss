@@ -159,7 +159,7 @@
       .menu_bar_item {
         @include button_colour(white, white, $text-colour: $menu-bar-item-text-color, $text-shadow: none);
         border-radius: $menu-bar-item-border-radius $menu-bar-item-border-radius 0 0;
-        @include menu-bar-item-border-colour-with-fallback;
+        @include menu-bar-item-border-colour;
         border-bottom: none;
         margin-bottom: $menu-bar-item-border-width; // Make up for the loss of border so the button doesn't shift
         box-shadow: none;

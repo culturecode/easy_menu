@@ -1,5 +1,4 @@
 @use "sass:color";
-@use "sass:math";
 
 // VARIABLES
 $menu-bar-item-horizontal-padding: 7px;
@@ -38,40 +37,22 @@ $menu-bar-item-pressed-zindex: 3;
 // HELPERS
 
 @mixin no-select{
-  -moz-user-select: none;
   -webkit-user-select: none;
   user-select: none;
 }
 @mixin no-drag{
-  -moz-user-drag: none;
   -webkit-user-drag: none;
-  user-drag: none;
 }
-@mixin menu-bar-item-border-shadow-with-fallback($background-colour: $menu-bar-item-dark-colour){
-  border-bottom-color: color.to-gamut(color.adjust($background-colour, $lightness: -(math.percentage($menu-bar-item-border-shadow-darken)), $space: hsl), $space: rgb, $method: clip); // Fallback
+// A button's edge: translucent, so it darkens whatever colour the button is filled with.
+@mixin menu-bar-item-border-colour{
+  border-color: $menu-bar-item-border-colour;
   border-bottom-color: $menu-bar-item-border-shadow-colour;
 }
-@mixin menu-bar-item-border-colour-with-fallback($background-colour: $menu-bar-item-dark-colour){
-  border-color: color.to-gamut(color.adjust($background-colour, $lightness: -(math.percentage($menu-bar-item-border-darken)), $space: hsl), $space: rgb, $method: clip); // Fallback
-  border-color: $menu-bar-item-border-colour;
-  @include menu-bar-item-border-shadow-with-fallback($background-colour);
-}
-@mixin menu-bar-item-border($background-colour: $menu-bar-item-dark-colour){
+@mixin menu-bar-item-border{
   border: $menu-bar-item-border-width solid;
-  @include menu-bar-item-border-colour-with-fallback($background-colour);
+  @include menu-bar-item-border-colour;
   border-radius: $menu-bar-item-border-radius;
-  -moz-transition: border-color 0.2s linear;
-  -webkit-transition: border-color 0.2s linear;
-
-}
-@mixin gradient($start, $end){
-  // IE 10+
-  background-image: -ms-linear-gradient(top, $start 0%, $end 100%);
-
-  background-image: -moz-linear-gradient(top, $start 0%, $end 100%);
-  background-image: -webkit-linear-gradient(top, $start 0%, $end 100%);
-  background-image: linear-gradient(to bottom, $start 0%, $end 100%);
-  background-repeat: no-repeat;
+  transition: border-color 0.2s linear;
 }
 // Fills a button with one flat colour. $light is the colour the fill used to fade from, kept so
 // existing callers keep working; the button takes $dark.
@@ -81,7 +62,7 @@ $menu-bar-item-pressed-zindex: 3;
   // The border's colour only. The corner belongs to the button's shape, and a colour class that
   // set it would round a button that a group had squared off.
   border: $menu-bar-item-border-width solid;
-  @include menu-bar-item-border-colour-with-fallback($dark);
+  @include menu-bar-item-border-colour;
 
   background-color: $dark;
   background-image: none;
