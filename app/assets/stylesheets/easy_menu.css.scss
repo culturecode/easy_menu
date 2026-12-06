@@ -91,7 +91,7 @@
       background: none repeat scroll 0 0 white;
       @include menu-bar-item-border;
       border-radius: 0 0 $menu-bar-item-border-radius $menu-bar-item-border-radius;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: $menu-shadow;
       list-style: none outside none;
       margin-top: -$menu-border-width - $menu-bar-item-border-width; // Make the button appear to be part of the clicked trigger button
       padding: $menu-vertical-padding 0;

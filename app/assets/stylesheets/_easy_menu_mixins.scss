@@ -14,6 +14,7 @@ $menu-bar-item-border-shadow-colour: rgba(0,0,0, $menu-bar-item-border-shadow-da
 $menu-bar-item-light-colour: #FFFFFF;
 $menu-bar-item-dark-colour: #F7F7F7;
 $menu-bar-item-text-color: #333;
+$menu-bar-item-disabled-background: #F4F4F4 !default;
 $menu-bar-item-disabled-text-color: #8C8C8C; // 3:1 on the disabled fill
 $menu-bar-item-spacing: 10px;
 $menu-bar-height: 2*$menu-bar-item-border-width + $menu-bar-item-height;
@@ -26,6 +27,8 @@ $menu-item-horizontal-padding: 2em;
 $menu-item-disabled-text-colour: #8C8C8C;
 // The highlighted item in a menu, and in every other dropdown list that builds on these styles.
 $menu-highlight-colour: #0B5ED7 !default;
+// The shadow of a menu, and of anything else that drops down or floats over the page.
+$menu-shadow: 0 4px 12px rgba(0, 0, 0, .15) !default;
 // Make the button border appear even when in a group by popping the button up above its siblings
 $menu-bar-item-zindex: 1;
 $menu-bar-item-hover-zindex: 2;
@@ -170,7 +173,7 @@ $menu-bar-item-pressed-zindex: 3;
 }
 
 @mixin menu_bar_item_disabled{
-  @include button_colour(#F4F4F4, #F4F4F4, $menu-bar-item-disabled-text-color);
+  @include button_colour($menu-bar-item-disabled-background, $menu-bar-item-disabled-background, $menu-bar-item-disabled-text-color);
   box-shadow: none;
   cursor: default;
 
