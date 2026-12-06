@@ -5,25 +5,25 @@
 $menu-bar-item-horizontal-padding: 7px;
 $menu-bar-item-height: 26px;
 $menu-bar-item-min-width: $menu-bar-item-height;
-$menu-bar-item-border-radius: 2px;
-$menu-bar-item-border-darken: .1;
-$menu-bar-item-border-shadow-darken: .3;
+$menu-bar-item-border-radius: 4px;
+$menu-bar-item-border-darken: .2;
+$menu-bar-item-border-shadow-darken: .2; // The bottom edge matches the others on a flat button
 $menu-bar-item-border-width: 1px;
 $menu-bar-item-border-colour: rgba(0,0,0, $menu-bar-item-border-darken);
 $menu-bar-item-border-shadow-colour: rgba(0,0,0, $menu-bar-item-border-shadow-darken);
-$menu-bar-item-light-colour: #FEFEFE;
-$menu-bar-item-dark-colour: #DDDEDE;
+$menu-bar-item-light-colour: #FFFFFF;
+$menu-bar-item-dark-colour: #F7F7F7;
 $menu-bar-item-text-color: #333;
-$menu-bar-item-disabled-text-color: #999;
+$menu-bar-item-disabled-text-color: #8C8C8C; // 3:1 on the disabled fill
 $menu-bar-item-spacing: 10px;
 $menu-bar-height: 2*$menu-bar-item-border-width + $menu-bar-item-height;
-$menu-bar-font: bold 12px 'Arial', 'sans-serif';
+$menu-bar-font: bold 12px Arial, sans-serif;
 $menu-bar-separator-height: 26px;
 $menu-border-width: 1px;
 $menu-vertical-padding: 0.2em;
 $menu-item-vertical-padding: 0.4em;
 $menu-item-horizontal-padding: 2em;
-$menu-item-disabled-text-colour: #AAA;
+$menu-item-disabled-text-colour: #8C8C8C;
 // Make the button border appear even when in a group by popping the button up above its siblings
 $menu-bar-item-zindex: 1;
 $menu-bar-item-hover-zindex: 2;
@@ -67,31 +67,26 @@ $menu-bar-item-pressed-zindex: 3;
   background-image: linear-gradient(to bottom, $start 0%, $end 100%);
   background-repeat: no-repeat;
 }
-@mixin button_colour($light, $dark, $text-colour: white, $text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25)){
+// Fills a button with one flat colour. $light is the colour the fill used to fade from, kept so
+// existing callers keep working; the button takes $dark.
+@mixin button_colour($light, $dark, $text-colour: white, $text-shadow: none){
   color: $text-colour !important; // Make this important because host app may override hover colours, but we don't want to be affected
-  text-shadow: $text-shadow;
+  text-shadow: none;
   @include menu-bar-item-border($dark);
 
-  background-color: color.mix($light, $dark);
+  background-color: $dark;
+  background-image: none;
 
   @if is-light($text-colour) {
     --icon-filter: brightness(6);
   } @else {
     --icon-filter: brightness(1);
   }
-
-  // Don't override the background if the browser doesn't support gradients otherwise the buttons will be too dark
-  &:not(oldbrowser){
-    @include gradient($light, $dark);
-    background-color: $dark;
-  }
 }
 
 // STYLES
 @mixin menu_bar_item{
   @include menu_bar_item_base;
-  @include menu_bar_item_hover;
-  @include menu_bar_item_pressed;
 
   @include menu_bar_item_default_colour;
   &.danger{  @include menu_bar_item_danger_colour  }
@@ -101,12 +96,16 @@ $menu-bar-item-pressed-zindex: 3;
   &.warning{ @include menu_bar_item_warning_colour }
   &.inverse{ @include menu_bar_item_inverse_colour }
 
+  // After the colours, so the wash these lay over the fill is not cleared by a colour class.
+  @include menu_bar_item_hover;
+  @include menu_bar_item_pressed;
+
   &.disabled { @include menu_bar_item_disabled }
 }
 
 @mixin menu_bar_item_base{
   @include menu-bar-item-border;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05); // Bevelled top edge
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
   min-width: $menu-bar-item-min-width - 2*$menu-bar-item-horizontal-padding;
   padding: 0 $menu-bar-item-horizontal-padding;
   display: inline-block;
@@ -144,30 +143,30 @@ $menu-bar-item-pressed-zindex: 3;
     left: -9999px;
   }
 }
+// @param $gradient-shift unused, kept so existing callers keep working
 @mixin menu_bar_item_hover($gradient-shift: 15px) {
   &:hover:not(.disabled):not(.selected) {
     border-color: #888; // Fallback
-    border-color: rgba(0,0,0, $menu-bar-item-border-darken * 2);
-    border-bottom-color: rgba(0,0,0, $menu-bar-item-border-shadow-darken * 2);
+    border-color: rgba(0,0,0, $menu-bar-item-border-darken * 1.75);
     z-index: $menu-bar-item-hover-zindex;
-
-    -moz-transition: background-position 0.1s linear;
-    -webkit-transition: background-position 0.1s linear;
-    background-position: 0 (-$gradient-shift);
+    // A translucent wash darkens whichever colour the button is filled with.
+    background-image: linear-gradient(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.06));
   }
 }
 @mixin menu_bar_item_pressed{
   &:active, &.selected{
     border-color: #555; // Fallback
     border-color: rgba(0,0,0, $menu-bar-item-border-darken * 2);
-    box-shadow: 0 -1px 1px rgba(255, 255, 255, 0.4) inset, 0 2px 2px rgba(0, 0, 0, .3) inset;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1));
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .15) inset;
     z-index: $menu-bar-item-pressed-zindex;
     position: relative;
   }
 }
 
 @mixin menu_bar_item_disabled{
-  @include button_colour(#fefefe, #dddede, $menu-bar-item-disabled-text-color, 0 1px 1px rgba(255, 255, 255, 0.75));
+  @include button_colour(#F4F4F4, #F4F4F4, $menu-bar-item-disabled-text-color);
+  box-shadow: none;
   cursor: default;
 
   &:active{
@@ -176,7 +175,7 @@ $menu-bar-item-pressed-zindex: 3;
 }
 
 @mixin menu_bar_item_default_colour{
-  @include button_colour($menu-bar-item-light-colour, $menu-bar-item-dark-colour, $menu-bar-item-text-color, 0 1px 1px rgba(255, 255, 255, 0.75));
+  @include button_colour($menu-bar-item-light-colour, $menu-bar-item-dark-colour, $menu-bar-item-text-color);
 }
 @mixin menu_bar_item_danger_colour{
   @include button_colour(#EE5F5B, #BD362F);
@@ -185,21 +184,21 @@ $menu-bar-item-pressed-zindex: 3;
   @include button_colour(#0088CC, #0055CC);
 }
 @mixin menu_bar_item_info_colour{
-  @include button_colour(#5BC0DE, #2F96B4);
+  @include button_colour(#5BC0DE, #1F7A96); // white text needs the darker blue to reach 4.5:1
 }
 @mixin menu_bar_item_success_colour{
-  @include button_colour(#62C462, #51A351);
+  @include button_colour(#62C462, #2E7D32); // white text needs the darker green to reach 4.5:1
 }
 @mixin menu_bar_item_warning_colour{
-  @include button_colour(#FBB450, #F89406);
+  @include button_colour(#FBB450, #F89406, #222); // dark text, which white cannot match on orange
 }
 @mixin menu_bar_item_inverse_colour{
-  @include button_colour(#555555, #222222);
+  @include button_colour(#555555, #333333);
 }
 
 @mixin text-field{
   border-radius: $menu-bar-item-border-radius;
-  border: 1px solid #AAA;
+  border: 1px solid #949494; // 3:1 against white, so the field's edge can be seen
   height: $menu-bar-height;
   -moz-box-sizing: border-box;
   -webkit-box-sizing: border-box;

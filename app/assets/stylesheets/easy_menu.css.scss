@@ -90,8 +90,8 @@
     .menu{
       background: none repeat scroll 0 0 white;
       @include menu-bar-item-border;
-      border-radius: 0 0 2px 2px;
-      box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+      border-radius: 0 0 $menu-bar-item-border-radius $menu-bar-item-border-radius;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
       list-style: none outside none;
       margin-top: -$menu-border-width - $menu-bar-item-border-width; // Make the button appear to be part of the clicked trigger button
       padding: $menu-vertical-padding 0;
@@ -149,7 +149,7 @@
     &.with_menu.no_js:hover, &.with_menu.open{
       .menu_bar_item {
         @include button_colour(white, white, $text-colour: $menu-bar-item-text-color, $text-shadow: none);
-        border-radius: 2px 2px 0 0;
+        border-radius: $menu-bar-item-border-radius $menu-bar-item-border-radius 0 0;
         @include menu-bar-item-border-colour-with-fallback;
         border-bottom: none;
         margin-bottom: $menu-bar-item-border-width; // Make up for the loss of border so the button doesn't shift
