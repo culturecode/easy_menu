@@ -72,7 +72,10 @@ $menu-bar-item-pressed-zindex: 3;
 @mixin button_colour($light, $dark, $text-colour: white, $text-shadow: none){
   color: $text-colour !important; // Make this important because host app may override hover colours, but we don't want to be affected
   text-shadow: none;
-  @include menu-bar-item-border($dark);
+  // The border's colour only. The corner belongs to the button's shape, and a colour class that
+  // set it would round a button that a group had squared off.
+  border: $menu-bar-item-border-width solid;
+  @include menu-bar-item-border-colour-with-fallback($dark);
 
   background-color: $dark;
   background-image: none;
